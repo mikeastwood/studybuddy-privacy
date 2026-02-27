@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy — Privacy Policy</title>
+    <meta name="description" content="Privacy Policy for StudyBuddy, a spaced repetition study app for iOS. Your data stays in your private iCloud — developers cannot access it.">
+    <link rel="alternate" hreflang="en" href="https://mikeastwood.github.io/studybuddy-privacy/">
+    <link rel="alternate" hreflang="es" href="https://mikeastwood.github.io/studybuddy-privacy/">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-alt: #f8f9ff;
+            --text: #1a1a2e;
+            --text-secondary: #555;
+            --accent: #5b6abf;
+            --accent-dark: #4a58a8;
+            --border: #e5e7eb;
+            --card-bg: #f0f1ff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1a1a2e;
+                --bg-alt: #16213e;
+                --text: #e0e0e0;
+                --text-secondary: #a0a0a0;
+                --accent: #7b8adf;
+                --accent-dark: #9ba6ef;
+                --border: #2a2a4a;
+                --card-bg: #1e2d3d;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 2rem 0 1.5rem;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            letter-spacing: -0.5px;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .updated {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .lang-btn {
+            padding: 0.4rem 1.2rem;
+            border: 2px solid var(--accent);
+            border-radius: 9999px;
+            background: transparent;
+            color: var(--accent-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        /* Summary box */
+        .summary {
+            background: var(--card-bg);
+            border-left: 4px solid var(--accent);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+        }
+
+        .summary strong {
+            color: var(--accent-dark);
+        }
+
+        /* Sections */
+        article section {
+            margin-bottom: 2rem;
+        }
+
+        article h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        article p {
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        article ul {
+            margin: 0.5rem 0 1rem 1.5rem;
+        }
+
+        article li {
+            margin-bottom: 0.35rem;
+        }
+
+        a {
+            color: var(--accent-dark);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        footer a {
+            color: var(--accent-dark);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem 1rem 3rem;
+            }
+            header {
+                padding: 1.5rem 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">StudyBuddy</div>
+            <h1 id="page-title">Privacy Policy</h1>
+            <p class="updated" id="page-date">Last updated: February 27, 2026</p>
+        </header>
+
+        <nav class="lang-toggle" aria-label="Language selection">
+            <button class="lang-btn active" id="btn-en" onclick="setLang('en')" aria-label="English">English</button>
+            <button class="lang-btn" id="btn-es" onclick="setLang('es')" aria-label="Espanol">Español</button>
+        </nav>
+
+        <!-- ==================== ENGLISH ==================== -->
+        <article id="content-en" lang="en">
+            <div class="summary">
+                <strong>Your study data stays in your private iCloud account.</strong>
+                StudyBuddy syncs flashcards across your devices using Apple's CloudKit.
+                The developers cannot read, access, or view your data. There are no analytics,
+                no advertising, and no third-party tracking.
+            </div>
+
+            <section>
+                <h2>1. Introduction</h2>
+                <p>StudyBuddy is a spaced repetition study app for iOS that helps you practice active recall using flashcards. This privacy policy explains what data the app stores, how it is stored, and your rights regarding that data.</p>
+            </section>
+
+            <section>
+                <h2>2. What Data We Store</h2>
+                <p>StudyBuddy stores the following data that you create and generate through normal use of the app:</p>
+                <ul>
+                    <li><strong>Decks:</strong> Name, description, per-deck settings (new cards per day, maximum reviews per day).</li>
+                    <li><strong>Cards:</strong> Question text (front), answer text (back), scheduling parameters (learning state, stability, difficulty, next review date, last review date, lapse count, repetition count).</li>
+                    <li><strong>Review Logs:</strong> Rating given (Again, Hard, Good, Easy), previous and new card state, previous and new stability, previous and new difficulty, scheduled interval, review duration.</li>
+                    <li><strong>Study Sessions:</strong> Start time, end time, number of cards reviewed, number of cards recalled.</li>
+                    <li><strong>Tags:</strong> Name and display color, associated with decks.</li>
+                </ul>
+                <p>All of this data is created by you through your use of the app. StudyBuddy does not collect data from external sources or third parties.</p>
+            </section>
+
+            <section>
+                <h2>3. How Data Is Stored</h2>
+                <p>Your study data is stored in two places:</p>
+                <ul>
+                    <li><strong>Locally on your device</strong> using Apple's SwiftData framework. This data is available even when you have no internet connection.</li>
+                    <li><strong>In your private iCloud account</strong> via Apple's CloudKit service, enabling sync across all your Apple devices signed into the same Apple ID.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>4. CloudKit and iCloud</h2>
+                <p>When iCloud is enabled on your device, your study data is synced to Apple's CloudKit servers. Important details about this sync:</p>
+                <ul>
+                    <li>Your data is stored in your <strong>private CloudKit database</strong>. Only you can access it.</li>
+                    <li>Data is associated with your Apple ID for the purpose of cross-device sync.</li>
+                    <li>All data is <strong>encrypted in transit and at rest</strong> by Apple.</li>
+                    <li>The developers of StudyBuddy <strong>cannot read, access, or view</strong> your study data. We have no server-side access to your CloudKit private database.</li>
+                    <li>Apple's infrastructure handles all data storage and encryption. Apple's own privacy policy applies to iCloud data: <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">apple.com/privacy</a></li>
+                </ul>
+                <p>If you disable iCloud for StudyBuddy in your device settings, the app works fully offline and no data leaves your device.</p>
+            </section>
+
+            <section>
+                <h2>5. Local-Only Data</h2>
+                <p>The following study preferences are stored locally on your device using UserDefaults and are <strong>not synced via CloudKit</strong>:</p>
+                <ul>
+                    <li>Desired retention rate</li>
+                    <li>Maximum review interval</li>
+                    <li>New cards per day</li>
+                    <li>Maximum reviews per day</li>
+                    <li>Learn-ahead time</li>
+                    <li>Break reminder settings (interval and enabled/disabled)</li>
+                    <li>Show answer timer preference</li>
+                    <li>Auto-play audio preference</li>
+                </ul>
+                <p>These settings remain on the device where they were configured.</p>
+            </section>
+
+            <section>
+                <h2>6. What We Do Not Collect</h2>
+                <p>StudyBuddy does <strong>not</strong> use or include:</p>
+                <ul>
+                    <li>Analytics SDKs (no Firebase, no Mixpanel, no Google Analytics)</li>
+                    <li>Crash reporting SDKs (no Crashlytics, no Sentry)</li>
+                    <li>Advertising frameworks or identifiers</li>
+                    <li>Location services</li>
+                    <li>Access to contacts, photos, or health data</li>
+                    <li>Third-party data sharing of any kind</li>
+                    <li>Cross-app or cross-site tracking</li>
+                </ul>
+                <p>No data is sent to any server other than Apple's iCloud infrastructure for the sole purpose of syncing your study data across your devices.</p>
+            </section>
+
+            <section>
+                <h2>7. Data Deletion</h2>
+                <p>You have full control over your data:</p>
+                <ul>
+                    <li><strong>Delete individual cards or decks</strong> directly within the app. Deletions sync across all your devices via CloudKit.</li>
+                    <li><strong>Delete all iCloud data</strong> by going to Settings > Apple ID > iCloud > Manage Storage on your device and removing StudyBuddy's data.</li>
+                    <li><strong>Uninstalling the app</strong> removes all local data from that device. iCloud data persists in your iCloud account until you manually delete it through iCloud settings.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>8. Children's Privacy</h2>
+                <p>StudyBuddy is rated 4+ and is suitable for users of all ages. The app does not knowingly collect any personal information beyond the study data described in this policy. There is no special data collection for children, and there are no social features, accounts, or registration.</p>
+            </section>
+
+            <section>
+                <h2>9. Your Rights by Jurisdiction</h2>
+
+                <p><strong>European Union / EEA (GDPR):</strong> Your data is processed on-device and synced through Apple's CloudKit to your private iCloud container. The developer does not have server-side access to your data. Data controller: Mike Pulgar Olguin, individual developer, Spain. Legal basis: legitimate interest (app functionality). To exercise your GDPR rights (access, rectification, erasure, portability, objection), contact: <a href="mailto:michael@mikeastwood.com">michael@mikeastwood.com</a>. Supervisory authority: <a href="https://www.aepd.es" target="_blank" rel="noopener">AEPD</a>, C/ Jorge Juan 6, 28001 Madrid, Spain.</p>
+
+                <p><strong>United Kingdom (UK GDPR):</strong> UK residents have the same rights as under GDPR. Supervisory authority: <a href="https://ico.org.uk" target="_blank" rel="noopener">ICO</a>, Wycliffe House, Water Lane, Wilmslow, SK9 5AF, United Kingdom.</p>
+
+                <p><strong>California, USA (CCPA/CPRA):</strong> We do not sell personal information. We do not share personal information for cross-context behavioral advertising. We do not use sensitive personal information for unauthorized purposes.</p>
+
+                <p><strong>Brazil (LGPD), Canada (PIPEDA), South Africa (POPIA), Japan (APPI):</strong> Your data rights are respected under all applicable jurisdictions. Since the developer cannot access your CloudKit data, your rights to access, correction, deletion, and portability are exercised directly through the app and your iCloud settings.</p>
+            </section>
+
+            <section>
+                <h2>10. Changes to This Policy</h2>
+                <p>If we make changes to this privacy policy, we will communicate them through an app update. The effective date at the top of this policy will be updated accordingly. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+            </section>
+
+            <section>
+                <h2>11. Contact</h2>
+                <p>If you have questions about this privacy policy or your data:</p>
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:michael@mikeastwood.com">michael@mikeastwood.com</a></li>
+                </ul>
+                <p>Developer: Mike Pulgar Olguin (individual developer), Spain.</p>
+            </section>
+        </article>
+
+        <!-- ==================== SPANISH ==================== -->
+        <article id="content-es" lang="es" class="hidden">
+            <div class="summary">
+                <strong>Tus datos de estudio permanecen en tu cuenta privada de iCloud.</strong>
+                StudyBuddy sincroniza tarjetas entre tus dispositivos usando CloudKit de Apple.
+                Los desarrolladores no pueden leer, acceder ni ver tus datos. No hay analítica,
+                ni publicidad, ni rastreo de terceros.
+            </div>
+
+            <section>
+                <h2>1. Introducción</h2>
+                <p>StudyBuddy es una aplicación de estudio con repetición espaciada para iOS que te ayuda a practicar el recuerdo activo mediante tarjetas de estudio. Esta política de privacidad explica qué datos almacena la aplicación, cómo se almacenan y tus derechos sobre esos datos.</p>
+            </section>
+
+            <section>
+                <h2>2. Qué datos almacenamos</h2>
+                <p>StudyBuddy almacena los siguientes datos que tú creas y generas mediante el uso normal de la aplicación:</p>
+                <ul>
+                    <li><strong>Mazos:</strong> Nombre, descripción, configuración por mazo (tarjetas nuevas por día, máximo de repasos por día).</li>
+                    <li><strong>Tarjetas:</strong> Texto de la pregunta (anverso), texto de la respuesta (reverso), parámetros de programación (estado de aprendizaje, estabilidad, dificultad, fecha del próximo repaso, fecha del último repaso, conteo de lapsos, conteo de repeticiones).</li>
+                    <li><strong>Registros de repaso:</strong> Calificación otorgada (Otra vez, Difícil, Bien, Fácil), estado anterior y nuevo de la tarjeta, estabilidad anterior y nueva, dificultad anterior y nueva, intervalo programado, duración del repaso.</li>
+                    <li><strong>Sesiones de estudio:</strong> Hora de inicio, hora de fin, número de tarjetas repasadas, número de tarjetas recordadas.</li>
+                    <li><strong>Etiquetas:</strong> Nombre y color de visualización, asociadas con mazos.</li>
+                </ul>
+                <p>Todos estos datos son creados por ti a través del uso de la aplicación. StudyBuddy no recopila datos de fuentes externas ni de terceros.</p>
+            </section>
+
+            <section>
+                <h2>3. Cómo se almacenan los datos</h2>
+                <p>Tus datos de estudio se almacenan en dos lugares:</p>
+                <ul>
+                    <li><strong>Localmente en tu dispositivo</strong> utilizando el framework SwiftData de Apple. Estos datos están disponibles incluso cuando no tienes conexión a internet.</li>
+                    <li><strong>En tu cuenta privada de iCloud</strong> mediante el servicio CloudKit de Apple, lo que permite la sincronización en todos tus dispositivos Apple que tengan la misma cuenta de Apple ID.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>4. CloudKit e iCloud</h2>
+                <p>Cuando iCloud está habilitado en tu dispositivo, tus datos de estudio se sincronizan con los servidores CloudKit de Apple. Detalles importantes sobre esta sincronización:</p>
+                <ul>
+                    <li>Tus datos se almacenan en tu <strong>base de datos privada de CloudKit</strong>. Solo tú puedes acceder a ellos.</li>
+                    <li>Los datos se asocian con tu Apple ID con el único propósito de sincronizar entre dispositivos.</li>
+                    <li>Todos los datos están <strong>cifrados en tránsito y en reposo</strong> por Apple.</li>
+                    <li>Los desarrolladores de StudyBuddy <strong>no pueden leer, acceder ni ver</strong> tus datos de estudio. No tenemos acceso del lado del servidor a tu base de datos privada de CloudKit.</li>
+                    <li>La infraestructura de Apple maneja todo el almacenamiento y cifrado de datos. La política de privacidad de Apple aplica a los datos de iCloud: <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">apple.com/privacy</a></li>
+                </ul>
+                <p>Si desactivas iCloud para StudyBuddy en la configuración de tu dispositivo, la aplicación funciona completamente sin conexión y ningún dato sale de tu dispositivo.</p>
+            </section>
+
+            <section>
+                <h2>5. Datos solo locales</h2>
+                <p>Las siguientes preferencias de estudio se almacenan localmente en tu dispositivo mediante UserDefaults y <strong>no se sincronizan vía CloudKit</strong>:</p>
+                <ul>
+                    <li>Tasa de retención deseada</li>
+                    <li>Intervalo máximo de repaso</li>
+                    <li>Tarjetas nuevas por día</li>
+                    <li>Máximo de repasos por día</li>
+                    <li>Tiempo de anticipación de repaso</li>
+                    <li>Configuración de recordatorio de descanso (intervalo y activado/desactivado)</li>
+                    <li>Preferencia de temporizador de respuesta</li>
+                    <li>Preferencia de reproducción automática de audio</li>
+                </ul>
+                <p>Estas configuraciones permanecen en el dispositivo donde fueron establecidas.</p>
+            </section>
+
+            <section>
+                <h2>6. Qué no recopilamos</h2>
+                <p>StudyBuddy <strong>no</strong> utiliza ni incluye:</p>
+                <ul>
+                    <li>SDKs de analítica (ni Firebase, ni Mixpanel, ni Google Analytics)</li>
+                    <li>SDKs de reporte de errores (ni Crashlytics, ni Sentry)</li>
+                    <li>Frameworks o identificadores de publicidad</li>
+                    <li>Servicios de ubicación</li>
+                    <li>Acceso a contactos, fotos o datos de salud</li>
+                    <li>Compartición de datos con terceros de ningún tipo</li>
+                    <li>Rastreo entre aplicaciones o entre sitios web</li>
+                </ul>
+                <p>Ningún dato se envía a ningún servidor que no sea la infraestructura de iCloud de Apple, con el único propósito de sincronizar tus datos de estudio entre tus dispositivos.</p>
+            </section>
+
+            <section>
+                <h2>7. Eliminación de datos</h2>
+                <p>Tienes control total sobre tus datos:</p>
+                <ul>
+                    <li><strong>Elimina tarjetas o mazos individuales</strong> directamente dentro de la aplicación. Las eliminaciones se sincronizan en todos tus dispositivos vía CloudKit.</li>
+                    <li><strong>Elimina todos los datos de iCloud</strong> yendo a Ajustes > Apple ID > iCloud > Gestionar almacenamiento en tu dispositivo y eliminando los datos de StudyBuddy.</li>
+                    <li><strong>Desinstalar la aplicación</strong> elimina todos los datos locales de ese dispositivo. Los datos de iCloud persisten en tu cuenta de iCloud hasta que los elimines manualmente a través de los ajustes de iCloud.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>8. Privacidad de menores</h2>
+                <p>StudyBuddy tiene clasificación 4+ y es adecuada para usuarios de todas las edades. La aplicación no recopila intencionalmente información personal más allá de los datos de estudio descritos en esta política. No hay funciones sociales, cuentas ni registro de usuarios.</p>
+            </section>
+
+            <section>
+                <h2>9. Tus derechos por jurisdicción</h2>
+
+                <p><strong>Unión Europea / EEE (RGPD):</strong> Tus datos se procesan en el dispositivo y se sincronizan a través de CloudKit de Apple a tu contenedor privado de iCloud. El desarrollador no tiene acceso del lado del servidor a tus datos. Responsable del tratamiento: Mike Pulgar Olguin, desarrollador independiente, España. Base legal: interés legítimo (funcionalidad de la app). Para ejercer tus derechos RGPD (acceso, rectificación, supresión, portabilidad, oposición), contacta: <a href="mailto:michael@mikeastwood.com">michael@mikeastwood.com</a>. Autoridad de control: <a href="https://www.aepd.es" target="_blank" rel="noopener">AEPD</a>, C/ Jorge Juan 6, 28001 Madrid, España.</p>
+
+                <p><strong>Reino Unido (UK GDPR):</strong> Los residentes del Reino Unido tienen los mismos derechos que bajo el RGPD. Autoridad supervisora: <a href="https://ico.org.uk" target="_blank" rel="noopener">ICO</a>, Wycliffe House, Water Lane, Wilmslow, SK9 5AF, Reino Unido.</p>
+
+                <p><strong>California, EEUU (CCPA/CPRA):</strong> No vendemos información personal. No compartimos información personal para publicidad conductual entre contextos. No usamos información personal sensible para propósitos no autorizados.</p>
+
+                <p><strong>Brasil (LGPD), Canadá (PIPEDA), Sudáfrica (POPIA), Japón (APPI):</strong> Tus derechos sobre tus datos se respetan bajo todas las jurisdicciones aplicables. Dado que el desarrollador no puede acceder a tus datos de CloudKit, tus derechos de acceso, corrección, eliminación y portabilidad se ejercen directamente a través de la app y tus ajustes de iCloud.</p>
+            </section>
+
+            <section>
+                <h2>10. Cambios a esta política</h2>
+                <p>Si realizamos cambios a esta política de privacidad, los comunicaremos mediante una actualización de la aplicación. La fecha de vigencia en la parte superior de esta política se actualizará en consecuencia. El uso continuado de la app después de los cambios constituye aceptación de la política actualizada.</p>
+            </section>
+
+            <section>
+                <h2>11. Contacto</h2>
+                <p>Si tienes preguntas sobre esta política de privacidad o tus datos:</p>
+                <ul>
+                    <li><strong>Correo:</strong> <a href="mailto:michael@mikeastwood.com">michael@mikeastwood.com</a></li>
+                </ul>
+                <p>Desarrollador: Mike Pulgar Olguin (desarrollador independiente), España.</p>
+            </section>
+        </article>
+
+        <footer>
+            <p>&copy; 2026 Mike Pulgar Olguin. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
+            document.getElementById('content-es').classList.toggle('hidden', lang !== 'es');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+            document.getElementById('page-title').textContent = lang === 'en' ? 'Privacy Policy' : 'Política de Privacidad';
+            document.getElementById('page-date').textContent = lang === 'en'
+                ? 'Last updated: February 27, 2026'
+                : 'Última actualización: 27 de febrero de 2026';
+            document.documentElement.lang = lang;
+        }
+
+        // Auto-detect language
+        if (navigator.language && navigator.language.startsWith('es')) {
+            setLang('es');
+        }
+    </script>
+</body>
+</html>
